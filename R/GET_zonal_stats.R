@@ -15,7 +15,6 @@ GET_zonal_stats <- function(stac_items, radius = 1000, bands = list(1),
       url = NULL,
       # columns = NULL,
       # bands = NULL,
-      # radius = radius
       stats = as.list(spatial_stats)
       # approx_stats = approx_stats
     )) %>%
@@ -52,8 +51,8 @@ GET_zonal_stats <- function(stac_items, radius = 1000, bands = list(1),
           url = x[["url"]],
           aoi = list(
             type = "Point",
-            coordinates = c(x[["longitude"]], x[["latitude"]])
-            # radius = radius
+            coordinates = c(x[["longitude"]], x[["latitude"]]),
+            radius = radius
           )
         )
     }
