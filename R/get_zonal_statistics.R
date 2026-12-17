@@ -47,7 +47,7 @@ get_zonal_statistics <- function(se, covariate,
     dplyr::mutate(dplyr::across(c(latitude, longitude), \(x) round(x, 5)))
 
   # Get zonal stats for all SEs
-  zonal_stats <- get_zonal_stats(se, covariate, covariate_name, dataset, covariate_info[["covariate_interval"]],
+  zonal_stats <- get_zonal_stats(se, covariate, covariate_name, dataset, covariate_info[["covariate_interval"]], cog_asset = covariate_info[["cog_asset"]],
     n_days = n_days, radius = radius, bands = covariate_info[["bands"]],
     bands_labels = covariate_info[["bands_labels"]], date_col = date_col,
     spatial_stats = spatial_stats, type = type, .progress = .progress
@@ -176,12 +176,13 @@ check_inputs_zonal_stats <- function(covariate, dataset = NULL, bands = NULL,
   # bands_labels (df with labels, if relevant)
   list(
     covariate_interval = covariate_interval,
+    cog_asset = asset_name,
     bands = as.list(bands),
     bands_labels = bands_labels
   )
 }
 
-get_items_for_zonal_stats_periodic <- function(se, covariate_id, covariate_interval) {
+get_items_for_zonal_stats_periodic <- function(se, covariate_id, cog_asset, covariate_interval) {
   # Rather than getting items each time, just get all of the items, then attach the relevant one
   items_info <- rstac::stac(stac_url) |>
     rstac::stac_search(
@@ -200,11 +201,12 @@ get_items_for_zonal_stats_periodic <- function(se, covariate_id, covariate_inter
     rstac::get_request()
 
   # Get each item's date and COG asset url
+  # The cog asset is already known, from check_inputs_zonal_stats()
   cog_assets <- items[["features"]] %>%
     purrr::map_dfr(\(x) {
       dplyr::tibble(
         date = as.Date(dplyr::coalesce(x[["properties"]][["datetime"]], x[["properties"]][["end_datetime"]])),
-        url = x[["assets"]][[get_cog_assets(x)]][["href"]]
+        url = x[["assets"]][[cog_asset]][["href"]]
       )
     })
 
@@ -228,7 +230,7 @@ get_items_for_zonal_stats_periodic <- function(se, covariate_id, covariate_inter
   stac_items
 }
 
-get_items_for_zonal_stats_daily <- function(se, covariate_id, dataset, n_days = 365) {
+get_items_for_zonal_stats_daily <- function(se, covariate_id, dataset, cog_asset, n_days = 365) {
   # Since intervals are combined, we can no longer just go back n_days from sample_date
   df <- se %>%
     dplyr::distinct(...start_date, ...end_date)
@@ -269,10 +271,10 @@ get_items_for_zonal_stats_daily <- function(se, covariate_id, dataset, n_days = 
     end_date <- max(item_dates)
 
     # Get URL of each item's relevant asset (cog type)
+    # The cog asset is already known, from check_inputs_zonal_stats()
     zonal_stats_urls <- relevant_items %>%
       purrr::map_chr(\(x) {
         assets <- x[["assets"]]
-        cog_asset <- get_cog_assets(x)
         if (length(cog_asset) != 1) {
           if (!is.null(dataset)) {
             assets[[dataset]][["href"]]
@@ -296,16 +298,15 @@ get_items_for_zonal_stats_daily <- function(se, covariate_id, dataset, n_days = 
 }
 
 get_zonal_stats <- function(se, covariate_id, covariate_name,
-                            dataset, covariate_interval,
+                            dataset, cog_asset, covariate_interval,
                             n_days, radius, bands, bands_labels,
                             date_col, spatial_stats, type, .progress = TRUE) {
   # Potentially get the STAC items up front
   get_stac_items_now <- covariate_interval %in% c("once", "periodic")
 
   if (get_stac_items_now) {
-    se <- get_items_for_zonal_stats_periodic(se, covariate_id, covariate_interval)
+    se <- get_items_for_zonal_stats_periodic(se, covariate_id, cog_asset, covariate_interval)
   }
-
 
   # If there are no items, then zonal_stats is empty
   if (all(is.na(se[["date"]])) & get_stac_items_now) {
@@ -327,7 +328,8 @@ get_zonal_stats <- function(se, covariate_id, covariate_name,
           radius = radius,
           bands = bands,
           spatial_stats = spatial_stats,
-          type = type
+          type = type,
+          cog_asset = cog_asset
         ),
         .progress = .progress
       )
@@ -375,7 +377,7 @@ get_zonal_stats <- function(se, covariate_id, covariate_name,
     tidyr::nest(zonal_statistics = -...id, .by = "...id")
 }
 
-get_zonal_stats_chunked <- function(se, covariate_id, covariate_interval, dataset, n_days = 30, radius = 1000,
+get_zonal_stats_chunked <- function(se, covariate_id, covariate_interval, dataset, cog_asset, n_days = 30, radius = 1000,
                                     bands = list(1), approx_stats = FALSE,
                                     spatial_stats = c(
                                       "min", "max", "mean", "count", "sum", "std",
@@ -389,7 +391,7 @@ get_zonal_stats_chunked <- function(se, covariate_id, covariate_interval, datase
     # Set up zonal_stats requests by getting relevant STAC items for each sample event
     stac_items <- se %>%
       split(.$...id) %>%
-      purrr::map_dfr(\(x) get_items_for_zonal_stats_daily(x, covariate_id, dataset, n_days = n_days))
+      purrr::map_dfr(\(x) get_items_for_zonal_stats_daily(x, covariate_id, dataset, cog_asset, n_days = n_days))
   } else {
     # Otherwise, `se` already has the covariate info attached
     stac_items <- se %>%
