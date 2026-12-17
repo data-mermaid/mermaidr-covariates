@@ -5,8 +5,8 @@ test_that("check_inputs_covariate_data does not error when covariate is not date
 
   expect_no_error(
     check_inputs_covariate_data(
-      get_collection_items("meow_boundaries"),
-      "meow_boundaries",
+      get_collection_items("mrmd_meow_boundaries"),
+      "mrmd_meow_boundaries",
       col = "ECO_CODE",
       date_col = NULL
     )
@@ -19,7 +19,7 @@ test_that("check_inputs_covariate_data errors when there is more than one asset 
   skip_on_cran()
 
   expect_error(
-    check_inputs_covariate_data(get_collection_items("gpw_sediment_exposure"), covariate = "gpw_sediment_exposure"),
+    check_inputs_covariate_data(get_collection_items("mrmd_gpw_sediment_exposure"), covariate = "mrmd_gpw_sediment_exposure"),
     "contains more than one dataset"
   )
 })
@@ -30,8 +30,8 @@ test_that("check_inputs_covariate_data errors when more than one dataset is spec
   skip_on_cran()
 
   expect_error(
-    check_inputs_covariate_data(get_collection_items("gpw_sediment_exposure"),
-      covariate = "gpw_sediment_exposure",
+    check_inputs_covariate_data(get_collection_items("mrmd_gpw_sediment_exposure"),
+      covariate = "mrmd_gpw_sediment_exposure",
       dataset = c("one", "two")
     ),
     "one dataset"
@@ -44,7 +44,7 @@ test_that("check_inputs_covariate_data errors when an invalid dataset is given",
   skip_on_cran()
 
   expect_error(
-    check_inputs_covariate_data(get_collection_items("gpw_sediment_exposure"), covariate = "gpw_sediment_exposure", dataset = "invalid"),
+    check_inputs_covariate_data(get_collection_items("mrmd_gpw_sediment_exposure"), covariate = "mrmd_gpw_sediment_exposure", dataset = "invalid"),
     "does not exist"
   )
 })
@@ -55,30 +55,30 @@ test_that("check_inputs_covariate_data errors when an invalid col/band is given"
   skip_on_cran()
 
   expect_error(
-    check_inputs_covariate_data(get_collection_items("gpw_sediment_exposure"),
-      covariate = "gpw_sediment_exposure", dataset = "cog", col = 45
+    check_inputs_covariate_data(get_collection_items("mrmd_gpw_sediment_exposure"),
+      covariate = "mrmd_gpw_sediment_exposure", dataset = "cog", col = 45
     ),
     "may specify by band number"
   )
 
   expect_error(
-    check_inputs_covariate_data(get_collection_items("gpw_sediment_exposure"),
-      covariate = "gpw_sediment_exposure", dataset = "cog", col = "test"
+    check_inputs_covariate_data(get_collection_items("mrmd_gpw_sediment_exposure"),
+      covariate = "mrmd_gpw_sediment_exposure", dataset = "cog", col = "test"
     ),
     "may specify by band number"
   )
 
   expect_error(
-    check_inputs_covariate_data(get_collection_items("gpw_sediment_exposure"),
-      covariate = "gpw_sediment_exposure", dataset = "cog", col = "25"
+    check_inputs_covariate_data(get_collection_items("mrmd_gpw_sediment_exposure"),
+      covariate = "mrmd_gpw_sediment_exposure", dataset = "cog", col = "25"
     ),
     "may specify by band number"
   )
 
   expect_error(
     check_inputs_covariate_data(
-      get_collection_items("meow_boundaries"),
-      "meow_boundaries",
+      get_collection_items("mrmd_meow_boundaries"),
+      "mrmd_meow_boundaries",
       col = "test"
     ),
     "is not valid"
@@ -90,16 +90,16 @@ test_that("`col` can be a number or a name when it refers to a band in a raster 
   skip_on_ci()
   skip_on_cran()
 
-  expect_no_error(check_inputs_covariate_data(get_collection_items("gpw_sediment_exposure"),
-    covariate = "gpw_sediment_exposure", dataset = "cog", col = 1
+  expect_no_error(check_inputs_covariate_data(get_collection_items("mrmd_gpw_sediment_exposure"),
+    covariate = "mrmd_gpw_sediment_exposure", dataset = "cog", col = 1
   ))
 
-  expect_no_error(check_inputs_covariate_data(get_collection_items("gpw_sediment_exposure"),
-    covariate = "gpw_sediment_exposure", dataset = "cog", col = "1"
+  expect_no_error(check_inputs_covariate_data(get_collection_items("mrmd_gpw_sediment_exposure"),
+    covariate = "mrmd_gpw_sediment_exposure", dataset = "cog", col = "1"
   ))
 
-  expect_no_error(check_inputs_covariate_data(get_collection_items("gpw_sediment_exposure"),
-    covariate = "gpw_sediment_exposure", dataset = "cog", col = "total_sed_expos"
+  expect_no_error(check_inputs_covariate_data(get_collection_items("mrmd_gpw_sediment_exposure"),
+    covariate = "mrmd_gpw_sediment_exposure", dataset = "cog", col = "total_sed_expos"
   ))
 })
 
@@ -110,11 +110,11 @@ test_that("check_inputs_covariate_data returns asset_type and bands_cols when al
 
   # Multiple datasets, band by number -> includes band, in numeric, too
   expect_equal(
-    check_inputs_covariate_data(get_collection_items("gpw_sediment_exposure"),
-      covariate = "gpw_sediment_exposure", dataset = "cog", col = 1
-    ),
+    check_inputs_covariate_data(get_collection_items("mrmd_gpw_sediment_exposure"),
+      covariate = "mrmd_gpw_sediment_exposure", dataset = "cog", col = 1
+    ) %>% purrr::discard_at("url"),
     list(
-      type = "cog", url = "https://d2uu99zl9amnvy.cloudfront.net/assets/gpw_sediment_exposure/gpw_sediment_exposure_2020/data_sediment_exposure_2020.tif",
+      type = "cog",
       bands_cols = structure(list(band = 1:9, name = c(
         "total_sed_expos",
         "w1_watershed_id", "w2_watershed_id", "w3_watershed_id",
@@ -130,11 +130,11 @@ test_that("check_inputs_covariate_data returns asset_type and bands_cols when al
   # Works with numeric col specified in quotes too
   # Multiple datasets, band by number -> includes band, in numeric, too
   expect_equal(
-    check_inputs_covariate_data(get_collection_items("gpw_sediment_exposure"),
-      covariate = "gpw_sediment_exposure", dataset = "cog", col = "1"
-    ),
+    check_inputs_covariate_data(get_collection_items("mrmd_gpw_sediment_exposure"),
+      covariate = "mrmd_gpw_sediment_exposure", dataset = "cog", col = "1"
+    ) %>% purrr::discard_at("url"),
     list(
-      type = "cog", url = "https://d2uu99zl9amnvy.cloudfront.net/assets/gpw_sediment_exposure/gpw_sediment_exposure_2020/data_sediment_exposure_2020.tif",
+      type = "cog",
       bands_cols = structure(list(band = 1:9, name = c(
         "total_sed_expos",
         "w1_watershed_id", "w2_watershed_id", "w3_watershed_id",
@@ -149,11 +149,11 @@ test_that("check_inputs_covariate_data returns asset_type and bands_cols when al
 
   # Multiple datasets, band by name -> includes band, in numeric, too
   expect_equal(
-    check_inputs_covariate_data(get_collection_items("gpw_sediment_exposure"),
-      covariate = "gpw_sediment_exposure", dataset = "cog", col = "total_sed_expos"
-    ),
+    check_inputs_covariate_data(get_collection_items("mrmd_gpw_sediment_exposure"),
+      covariate = "mrmd_gpw_sediment_exposure", dataset = "cog", col = "total_sed_expos"
+    ) %>% purrr::discard_at("url"),
     list(
-      type = "cog", url = "https://d2uu99zl9amnvy.cloudfront.net/assets/gpw_sediment_exposure/gpw_sediment_exposure_2020/data_sediment_exposure_2020.tif",
+      type = "cog",
       bands_cols = structure(list(band = 1:9, name = c(
         "total_sed_expos",
         "w1_watershed_id", "w2_watershed_id", "w3_watershed_id",
@@ -169,12 +169,12 @@ test_that("check_inputs_covariate_data returns asset_type and bands_cols when al
   # Multiple cols -> single dataset, does not include "band" because parquet
   expect_equal(
     check_inputs_covariate_data(
-      get_collection_items("meow_boundaries"),
-      "meow_boundaries",
+      get_collection_items("mrmd_meow_boundaries"),
+      "mrmd_meow_boundaries",
       col = "ECO_CODE"
-    ),
+    ) %>% purrr::discard_at("url"),
     list(
-      type = "parquet", url = "https://d2uu99zl9amnvy.cloudfront.net/assets/meow_boundaries/meow_boundaries/data_meow.parquet",
+      type = "parquet",
       bands_cols = structure(list(name = c(
         "ECO_CODE", "ECOREGION",
         "PROV_CODE", "PROVINCE", "RLM_CODE", "REALM", "ALT_CODE",

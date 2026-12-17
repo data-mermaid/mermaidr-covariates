@@ -8,7 +8,6 @@ test_that("summarise_zonal_statistics returns zonal_statistics and summary_zonal
     "NosyKarabo_06", -12.996556, 48.562083, "2020-12-10"
   )
 
-
   zs <- get_zonal_statistics(
     se,
     "Daily Global 5km Satellite Sea Surface Temperature (CoralTemp)",
