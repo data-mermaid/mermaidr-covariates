@@ -47,7 +47,8 @@ get_zonal_statistics <- function(se, covariate,
     dplyr::mutate(dplyr::across(c(latitude, longitude), \(x) round(x, 5)))
 
   # Get zonal stats for all SEs
-  zonal_stats <- get_zonal_stats(se, covariate, covariate_name, dataset, covariate_info[["covariate_interval"]], cog_asset = covariate_info[["cog_asset"]],
+  zonal_stats <- get_zonal_stats(se, covariate, covariate_name, dataset, covariate_info[["covariate_interval"]],
+    cog_asset = covariate_info[["cog_asset"]],
     n_days = n_days, radius = radius, bands = covariate_info[["bands"]],
     bands_labels = covariate_info[["bands_labels"]], date_col = date_col,
     spatial_stats = spatial_stats, type = type, .progress = .progress
