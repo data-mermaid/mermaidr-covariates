@@ -18,7 +18,6 @@ get_covariate_name_from_id <- function(id) {
 }
 
 add_id_for_iteration <- function(df, date_col, n_days, covariate_interval) {
-
   if (covariate_interval == "once") {
     # If the covariate interval is 'once', then date is completely irrelevant
     df <- df %>%

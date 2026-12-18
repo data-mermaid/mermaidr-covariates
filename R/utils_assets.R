@@ -33,7 +33,7 @@ is_cog_asset <- function(asset) {
       "profile=cloud-optimized", "image/tiff", "application/geotiff",
       "image/tiff; application=geotiff"
     ),
-    c(".tif", ".tiff")
+    c(".tif", ".tiff", "cog")
   )
 }
 

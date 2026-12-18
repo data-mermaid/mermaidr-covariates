@@ -18,7 +18,7 @@ test_that("get_zonal_statistics allows using covariate name or ID", {
 
   zs_id <- get_zonal_statistics(
     se,
-    "daily_sst",
+    "mrmd_daily_sst",
     n_days = 1,
     radius = 10,
     spatial_stats = "mean"
@@ -66,7 +66,6 @@ test_that("get_zonal_statistics works with sample_date renamed", {
     "NosyKarabo_06", -12.996556, 48.562083, "2020-12-10"
   )
 
-
   orig_covariates <- get_zonal_statistics(
     se,
     "Daily Global 5km Satellite Sea Surface Temperature (CoralTemp)",
@@ -99,7 +98,6 @@ test_that("get_zonal_statistics works with different date_col, retains both cols
     ~site, ~latitude, ~longitude, ~sample_date,
     "NosyKarabo_06", -12.996556, 48.562083, "2020-12-10"
   )
-
 
   orig_covariates <- get_zonal_statistics(
     se,
@@ -135,7 +133,6 @@ test_that("get_zonal_statistics works with different date_col, retains both cols
     ~site, ~latitude, ~longitude, ~sample_date,
     "NosyKarabo_06", -12.996556, 48.562083, "2020-12-10"
   )
-
 
   orig_covariates <- get_zonal_statistics(
     se,
@@ -369,7 +366,7 @@ test_that("For periodic covariates, get_zonal_statistics() gets the MOST RECENT 
     "ME6", -17.31758, 178.16589, "2025-11-05"
   )
 
-  covariate <- "gpw_sediment_load"
+  covariate <- "mrmd_gpw_sediment_load"
   bands <- 1
 
   zs <- se %>%
@@ -442,7 +439,7 @@ test_that("For 'once' covariates, get_zonal_statistics() gets one single data po
   skip_on_ci()
   skip_on_cran()
 
-  covariate <- "fifty_reefs_prioritization"
+  covariate <- "mrmd_fifty_reefs_prioritization"
   bands <- 1
 
   se <- dplyr::tribble(
@@ -553,13 +550,13 @@ test_that("get_zonal_statistics works without sample_date when covariate_interva
   skip_on_ci()
   skip_on_cran()
 
-  site <- tibble::tribble(
+  site <- dplyr::tribble(
     ~name, ~latitude, ~longitude,
     "1201", -2.02301994, 134.4132
   )
 
   expect_named(
-    get_zonal_statistics(site, "aca_benthic", spatial_stats = "mean", radius = 1000),
+    get_zonal_statistics(site, "mrmd_aca_benthic", spatial_stats = "mean", radius = 1000),
     c(names(site), "zonal_statistics")
   )
 })

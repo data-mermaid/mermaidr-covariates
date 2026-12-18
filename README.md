@@ -65,28 +65,29 @@ the `list_covariates()` function:
 ``` r
 covariates <- list_covariates()
 covariates
-#> # A tibble: 19 × 11
+#> # A tibble: 20 × 11
 #>    title  description start_date end_date   license `sci:doi` keywords providers
 #>    <chr>  <chr>       <date>     <date>     <chr>   <chr>     <chr>    <list>   
-#>  1 50 Re… This datas… 2026-02-22 2026-02-22 CC-BY-… 10.5281/… conserv… <tibble> 
-#>  2 ACA B… The Alan C… 2018-01-01 2021-01-01 propri… <NA>      ACA, Al… <tibble> 
-#>  3 ACA R… ACA reef e… 2026-01-01 2026-01-01 CC0 1.… <NA>      reef, r… <tibble> 
-#>  4 Count… This datas… 2024-10-04 2024-10-04 other   10.14284… adminis… <tibble> 
-#>  5 Daily… NOAA Coral… 1985-03-25 2026-07-12 other   10.3390/… BAA, Bl… <tibble> 
-#>  6 Daily… NOAA Coral… 1985-03-25 2026-07-12 other   10.3390/… coral b… <tibble> 
-#>  7 Daily… NOAA Coral… 1985-01-01 2026-07-12 other   10.3390/… Coral R… <tibble> 
-#>  8 Human… Coastal po… 2021-12-28 2021-12-28 MIT Li… 10.1111/… coastal… <tibble> 
-#>  9 Marin… A biogeogr… 2011-11-18 2011-11-18 CC-BY-… 10.1641/… biodive… <tibble> 
-#> 10 Marke… From econo… 2021-12-28 2021-12-28 MIT Li… 10.1111/… coral r… <tibble> 
-#> 11 Numbe… Port locat… 2021-12-28 2021-12-28 MIT Li… 10.1111/… coral r… <tibble> 
-#> 12 Touri… Intensive … 2021-12-28 2021-12-28 MIT Li… 10.1111/… coral r… <tibble> 
-#> 13 GPW C… This datas… 2024-10-04 2024-10-04 other   10.14284… adminis… <tibble> 
-#> 14 GPW D… Dispersal … 2026-01-01 2026-01-01 CC0 1.… <NA>      dispers… <tibble> 
-#> 15 GPW G… Global Sed… 2000-01-01 2020-01-01 propri… <NA>      exposur… <tibble> 
-#> 16 GPW G… Global sed… 2000-01-01 2020-01-01 CC0 1.… <NA>      gpw, se… <tibble> 
-#> 17 GPW L… Land Use a… 2000-01-01 2020-01-01 CC0-1.0 <NA>      land co… <tibble> 
-#> 18 GPW M… Marine Eco… 2026-01-01 2026-01-01 cc-by-… <NA>      biodive… <tibble> 
-#> 19 GPW W… Watersheds… 2026-01-01 2026-01-01 CC0 1.… <NA>      gpw, hy… <tibble> 
+#>  1 50 Re… "This data… 2026-02-22 2026-02-22 CC-BY-… 10.5281/… conserv… <tibble> 
+#>  2 ACA B… "The Alan … 2018-01-01 2021-01-01 propri… <NA>      ACA, Al… <tibble> 
+#>  3 ACA R… "ACA reef … 2026-01-01 2026-01-01 CC0 1.… <NA>      reef, r… <tibble> 
+#>  4 Count… "This data… 2024-10-04 2024-10-04 other   10.14284… adminis… <tibble> 
+#>  5 Daily… "NOAA Cora… NA         NA         other   10.3390/… BAA, Bl… <tibble> 
+#>  6 Daily… "NOAA Cora… NA         NA         other   10.3390/… coral b… <tibble> 
+#>  7 Daily… "NOAA Cora… NA         NA         other   10.3390/… Coral R… <tibble> 
+#>  8 Four-… "NOAA Cora… NA         NA         other   10.3389/… bleachi… <tibble> 
+#>  9 Human… "Coastal p… 2021-12-28 2021-12-28 MIT Li… 10.1111/… coastal… <tibble> 
+#> 10 Marin… "A biogeog… 2011-11-18 2011-11-18 CC-BY-… 10.1641/… biodive… <tibble> 
+#> 11 Marke… "From econ… 2021-12-28 2021-12-28 MIT Li… 10.1111/… coral r… <tibble> 
+#> 12 Numbe… "Port loca… 2021-12-28 2021-12-28 MIT Li… 10.1111/… coral r… <tibble> 
+#> 13 Touri… "Intensive… 2021-12-28 2021-12-28 MIT Li… 10.1111/… coral r… <tibble> 
+#> 14 GPW C… "This data… 2024-10-04 2024-10-04 other   10.14284… adminis… <tibble> 
+#> 15 GPW D… "Dispersal… 2026-01-01 2026-01-01 CC0 1.… <NA>      dispers… <tibble> 
+#> 16 GPW G… "Global Se… 2000-01-01 2020-01-01 propri… <NA>      exposur… <tibble> 
+#> 17 GPW G… "Global se… 2000-01-01 2020-01-01 CC0 1.… <NA>      gpw, se… <tibble> 
+#> 18 GPW L… "Land Use … 2000-01-01 2020-01-01 CC0-1.0 <NA>      land co… <tibble> 
+#> 19 GPW M… "Marine Ec… 2026-01-01 2026-01-01 cc-by-… <NA>      biodive… <tibble> 
+#> 20 GPW W… "Watershed… 2026-01-01 2026-01-01 CC0 1.… <NA>      gpw, hy… <tibble> 
 #> # ℹ 3 more variables: `sci:citation` <chr>, bbox <list>, id <chr>
 ```
 
@@ -105,6 +106,7 @@ covariates available on Prescient:
 | Daily Global 5km Satellite Coral Bleaching Alert Area | raster | ✅ |  |
 | Daily Global 5km Satellite Coral Bleaching Degree Heating Week | raster | ✅ |  |
 | Daily Global 5km Satellite Sea Surface Temperature (CoralTemp) | raster | ✅ |  |
+| Four-Month Coral Bleaching Heat Stress Outlook (60% probability) | raster | ✅ |  |
 | Human population within 5km (coastal population) | vector |  | ✅ |
 | Marine Ecoregions of the World | vector |  | ✅ |
 | Market gravity (fishing pressure) | vector |  | ✅ |
@@ -168,42 +170,18 @@ daily_sst %>%
   select(site, sample_date, zonal_statistics) %>%
   unnest(zonal_statistics)
 #> # A tibble: 300 × 7
-#>    site  sample_date
-#>    <chr> <date>     
-#>  1 LW04  2019-09-25 
-#>  2 LW04  2019-09-25 
-#>  3 LW04  2019-09-25 
-#>  4 LW04  2019-09-25 
-#>  5 LW04  2019-09-25 
-#>  6 LW04  2019-09-25 
-#>  7 LW04  2019-09-25 
-#>  8 LW04  2019-09-25 
-#>  9 LW04  2019-09-25 
-#> 10 LW04  2019-09-25 
-#>    covariate                                                      date      
-#>    <chr>                                                          <date>    
-#>  1 Daily Global 5km Satellite Sea Surface Temperature (CoralTemp) 2019-09-25
-#>  2 Daily Global 5km Satellite Sea Surface Temperature (CoralTemp) 2019-09-24
-#>  3 Daily Global 5km Satellite Sea Surface Temperature (CoralTemp) 2019-09-23
-#>  4 Daily Global 5km Satellite Sea Surface Temperature (CoralTemp) 2019-09-22
-#>  5 Daily Global 5km Satellite Sea Surface Temperature (CoralTemp) 2019-09-21
-#>  6 Daily Global 5km Satellite Sea Surface Temperature (CoralTemp) 2019-09-20
-#>  7 Daily Global 5km Satellite Sea Surface Temperature (CoralTemp) 2019-09-19
-#>  8 Daily Global 5km Satellite Sea Surface Temperature (CoralTemp) 2019-09-18
-#>  9 Daily Global 5km Satellite Sea Surface Temperature (CoralTemp) 2019-09-17
-#> 10 Daily Global 5km Satellite Sea Surface Temperature (CoralTemp) 2019-09-16
-#>     band spatial_stat value
-#>    <dbl> <chr>        <dbl>
-#>  1     1 mean          26.5
-#>  2     1 mean          26.4
-#>  3     1 mean          26.5
-#>  4     1 mean          26.7
-#>  5     1 mean          27.0
-#>  6     1 mean          26.9
-#>  7     1 mean          26.8
-#>  8     1 mean          26.7
-#>  9     1 mean          26.7
-#> 10     1 mean          26.8
+#>    site  sample_date covariate               date        band spatial_stat value
+#>    <chr> <date>      <chr>                   <date>     <dbl> <chr>        <dbl>
+#>  1 LW04  2019-09-25  Daily Global 5km Satel… 2019-09-25     1 mean          26.5
+#>  2 LW04  2019-09-25  Daily Global 5km Satel… 2019-09-24     1 mean          26.4
+#>  3 LW04  2019-09-25  Daily Global 5km Satel… 2019-09-23     1 mean          26.5
+#>  4 LW04  2019-09-25  Daily Global 5km Satel… 2019-09-22     1 mean          26.7
+#>  5 LW04  2019-09-25  Daily Global 5km Satel… 2019-09-21     1 mean          27.0
+#>  6 LW04  2019-09-25  Daily Global 5km Satel… 2019-09-20     1 mean          26.9
+#>  7 LW04  2019-09-25  Daily Global 5km Satel… 2019-09-19     1 mean          26.8
+#>  8 LW04  2019-09-25  Daily Global 5km Satel… 2019-09-18     1 mean          26.7
+#>  9 LW04  2019-09-25  Daily Global 5km Satel… 2019-09-17     1 mean          26.7
+#> 10 LW04  2019-09-25  Daily Global 5km Satel… 2019-09-16     1 mean          26.8
 #> # ℹ 290 more rows
 ```
 
@@ -217,30 +195,19 @@ max_sst <- daily_sst %>%
 
 max_sst
 #> # A tibble: 10 × 6
-#>    site  sample_date latitude longitude zonal_statistics 
-#>    <chr> <date>         <dbl>     <dbl> <list>           
-#>  1 LW04  2019-09-25     -17.6      177. <tibble [30 × 5]>
-#>  2 BA09  2019-09-26     -17.4      178. <tibble [30 × 5]>
-#>  3 BA16  2019-09-27     -17.2      178. <tibble [30 × 5]>
-#>  4 BA15  2019-09-27     -17.2      178. <tibble [30 × 5]>
-#>  5 BA11  2019-09-27     -17.3      178. <tibble [30 × 5]>
-#>  6 YA02  2019-09-30     -17.0      177. <tibble [30 × 5]>
-#>  7 YQ02  2019-10-03     -16.6      179. <tibble [30 × 5]>
-#>  8 IP3.5 2019-10-04     -16.4      179. <tibble [30 × 5]>
-#>  9 GS03  2019-10-08     -16.4      178. <tibble [30 × 5]>
-#> 10 GS05  2019-10-08     -16.4      178. <tibble [30 × 5]>
-#>    summary_zonal_statistics
-#>    <list>                  
-#>  1 <tibble [1 × 8]>        
-#>  2 <tibble [1 × 8]>        
-#>  3 <tibble [1 × 8]>        
-#>  4 <tibble [1 × 8]>        
-#>  5 <tibble [1 × 8]>        
-#>  6 <tibble [1 × 8]>        
-#>  7 <tibble [1 × 8]>        
-#>  8 <tibble [1 × 8]>        
-#>  9 <tibble [1 × 8]>        
-#> 10 <tibble [1 × 8]>
+#>    site  sample_date latitude longitude zonal_statistics  summary_zonal_statis…¹
+#>    <chr> <date>         <dbl>     <dbl> <list>            <list>                
+#>  1 LW04  2019-09-25     -17.6      177. <tibble [30 × 5]> <tibble [1 × 8]>      
+#>  2 BA09  2019-09-26     -17.4      178. <tibble [30 × 5]> <tibble [1 × 8]>      
+#>  3 BA16  2019-09-27     -17.2      178. <tibble [30 × 5]> <tibble [1 × 8]>      
+#>  4 BA15  2019-09-27     -17.2      178. <tibble [30 × 5]> <tibble [1 × 8]>      
+#>  5 BA11  2019-09-27     -17.3      178. <tibble [30 × 5]> <tibble [1 × 8]>      
+#>  6 YA02  2019-09-30     -17.0      177. <tibble [30 × 5]> <tibble [1 × 8]>      
+#>  7 YQ02  2019-10-03     -16.6      179. <tibble [30 × 5]> <tibble [1 × 8]>      
+#>  8 IP3.5 2019-10-04     -16.4      179. <tibble [30 × 5]> <tibble [1 × 8]>      
+#>  9 GS03  2019-10-08     -16.4      178. <tibble [30 × 5]> <tibble [1 × 8]>      
+#> 10 GS05  2019-10-08     -16.4      178. <tibble [30 × 5]> <tibble [1 × 8]>      
+#> # ℹ abbreviated name: ¹​summary_zonal_statistics
 ```
 
 We retain the original `zonal_statistics` column, which contains the
@@ -256,42 +223,30 @@ max_sst %>%
   select(site, sample_date, summary_zonal_statistics) %>%
   unnest(summary_zonal_statistics)
 #> # A tibble: 10 × 10
-#>    site  sample_date
-#>    <chr> <date>     
-#>  1 LW04  2019-09-25 
-#>  2 BA09  2019-09-26 
-#>  3 BA16  2019-09-27 
-#>  4 BA15  2019-09-27 
-#>  5 BA11  2019-09-27 
-#>  6 YA02  2019-09-30 
-#>  7 YQ02  2019-10-03 
-#>  8 IP3.5 2019-10-04 
-#>  9 GS03  2019-10-08 
-#> 10 GS05  2019-10-08 
-#>    covariate                                                      start_date
-#>    <chr>                                                          <date>    
-#>  1 Daily Global 5km Satellite Sea Surface Temperature (CoralTemp) 2019-08-27
-#>  2 Daily Global 5km Satellite Sea Surface Temperature (CoralTemp) 2019-08-28
-#>  3 Daily Global 5km Satellite Sea Surface Temperature (CoralTemp) 2019-08-29
-#>  4 Daily Global 5km Satellite Sea Surface Temperature (CoralTemp) 2019-08-29
-#>  5 Daily Global 5km Satellite Sea Surface Temperature (CoralTemp) 2019-08-29
-#>  6 Daily Global 5km Satellite Sea Surface Temperature (CoralTemp) 2019-09-01
-#>  7 Daily Global 5km Satellite Sea Surface Temperature (CoralTemp) 2019-09-04
-#>  8 Daily Global 5km Satellite Sea Surface Temperature (CoralTemp) 2019-09-05
-#>  9 Daily Global 5km Satellite Sea Surface Temperature (CoralTemp) 2019-09-09
-#> 10 Daily Global 5km Satellite Sea Surface Temperature (CoralTemp) 2019-09-09
-#>    end_date   n_dates  band spatial_stat temporal_stat value
-#>    <date>       <dbl> <dbl> <chr>        <chr>         <dbl>
-#>  1 2019-09-25      30     1 mean         max            27.2
-#>  2 2019-09-26      30     1 mean         max            27.0
-#>  3 2019-09-27      30     1 mean         max            27.0
-#>  4 2019-09-27      30     1 mean         max            27.0
-#>  5 2019-09-27      30     1 mean         max            27  
-#>  6 2019-09-30      30     1 mean         max            27.0
-#>  7 2019-10-03      30     1 mean         max            27.4
-#>  8 2019-10-04      30     1 mean         max            27.7
-#>  9 2019-10-08      30     1 mean         max            27.5
-#> 10 2019-10-08      30     1 mean         max            27.4
+#>    site  sample_date covariate                                                  
+#>    <chr> <date>      <chr>                                                      
+#>  1 LW04  2019-09-25  Daily Global 5km Satellite Sea Surface Temperature (CoralT…
+#>  2 BA09  2019-09-26  Daily Global 5km Satellite Sea Surface Temperature (CoralT…
+#>  3 BA16  2019-09-27  Daily Global 5km Satellite Sea Surface Temperature (CoralT…
+#>  4 BA15  2019-09-27  Daily Global 5km Satellite Sea Surface Temperature (CoralT…
+#>  5 BA11  2019-09-27  Daily Global 5km Satellite Sea Surface Temperature (CoralT…
+#>  6 YA02  2019-09-30  Daily Global 5km Satellite Sea Surface Temperature (CoralT…
+#>  7 YQ02  2019-10-03  Daily Global 5km Satellite Sea Surface Temperature (CoralT…
+#>  8 IP3.5 2019-10-04  Daily Global 5km Satellite Sea Surface Temperature (CoralT…
+#>  9 GS03  2019-10-08  Daily Global 5km Satellite Sea Surface Temperature (CoralT…
+#> 10 GS05  2019-10-08  Daily Global 5km Satellite Sea Surface Temperature (CoralT…
+#>    start_date end_date   n_dates  band spatial_stat temporal_stat value
+#>    <date>     <date>       <dbl> <dbl> <chr>        <chr>         <dbl>
+#>  1 2019-08-27 2019-09-25      30     1 mean         max            27.2
+#>  2 2019-08-28 2019-09-26      30     1 mean         max            27.0
+#>  3 2019-08-29 2019-09-27      30     1 mean         max            27.0
+#>  4 2019-08-29 2019-09-27      30     1 mean         max            27.0
+#>  5 2019-08-29 2019-09-27      30     1 mean         max            27  
+#>  6 2019-09-01 2019-09-30      30     1 mean         max            27.0
+#>  7 2019-09-04 2019-10-03      30     1 mean         max            27.4
+#>  8 2019-09-05 2019-10-04      30     1 mean         max            27.7
+#>  9 2019-09-09 2019-10-08      30     1 mean         max            27.5
+#> 10 2019-09-09 2019-10-08      30     1 mean         max            27.4
 ```
 
 ### Vector data

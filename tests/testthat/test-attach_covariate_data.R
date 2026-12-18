@@ -8,11 +8,11 @@ test_that("attach_covariate_data only returns `columns` cols if not NULL, all co
     "AA", -17.97855, 179.2251, "2008-11-25"
   )
 
-  col_named <- attach_covariate_data(se, "meow_boundaries", columns = "REALM")
+  col_named <- attach_covariate_data(se, "mrmd_meow_boundaries", columns = "REALM")
 
   expect_named(col_named, c(names(se), "REALM"))
 
-  all_col <- attach_covariate_data(se, "meow_boundaries")
+  all_col <- attach_covariate_data(se, "mrmd_meow_boundaries")
 
   expect_named(all_col, c(
     names(se), "ECO_CODE", "ECOREGION", "PROV_CODE", "PROVINCE", "RLM_CODE",
@@ -32,7 +32,7 @@ test_that("attach_covariate_data accepts multiple `columns`", {
   )
 
   expect_named(
-    attach_covariate_data(se, "meow_boundaries", columns = c("REALM", "ECOREGION")),
+    attach_covariate_data(se, "mrmd_meow_boundaries", columns = c("REALM", "ECOREGION")),
     c("site", "latitude", "longitude", "sample_date", "REALM", "ECOREGION")
   )
 })
@@ -47,11 +47,11 @@ test_that("attach_covariate_data errors when columns are invalid -- works for on
     "AA", -17.97855, 179.2251, "2008-11-25"
   )
 
-  expect_error(attach_covariate_data(se, "meow_boundaries", columns = "REAL"), "is not valid")
+  expect_error(attach_covariate_data(se, "mrmd_meow_boundaries", columns = "REAL"), "is not valid")
 
-  expect_error(attach_covariate_data(se, "meow_boundaries", columns = c("REALM", "ecoregion")), "is not valid")
+  expect_error(attach_covariate_data(se, "mrmd_meow_boundaries", columns = c("REALM", "ecoregion")), "is not valid")
 
-  expect_error(attach_covariate_data(se, "meow_boundaries", columns = c("REAL", "ecoregion")), "are not valid")
+  expect_error(attach_covariate_data(se, "mrmd_meow_boundaries", columns = c("REAL", "ecoregion")), "are not valid")
 
-  expect_error(attach_covariate_data(se, "meow_boundaries", columns = c("REALM", "ecoregion", "test")), "are not valid")
+  expect_error(attach_covariate_data(se, "mrmd_meow_boundaries", columns = c("REALM", "ecoregion", "test")), "are not valid")
 })

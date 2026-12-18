@@ -1,7 +1,7 @@
 Package: mermaidrcovariates
 Type: Package
 Title: Access covariates for MERMAID data
-Version: 1.0.3
+Version: 1.1.0
 Authors@R:
     c(person(given = "Sharla",
            family = "Gelfand",
@@ -12,7 +12,8 @@ Authors@R:
 Description: Access covariates for MERMAID data.
 License: MIT + file LICENSE
 Encoding: UTF-8
-LazyData: true
+Depends:
+    R (>= 4.1.0)
 Imports: 
     DBI,
     dplyr (>= 1.1.0),
