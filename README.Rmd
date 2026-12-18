@@ -117,10 +117,6 @@ You can see that the results for each sample event contains 30 rows -- one value
 
 To expand the zonal statistics, we use `unnest()`, and are able to see that we have the mean value for each date:
 
-```{r output-width, echo = FALSE}
-# options(dplyr.width = Inf)
-```
-
 ```{r daily-zonal-stats-unnest}
 daily_sst %>%
   select(site, sample_date, zonal_statistics) %>%
