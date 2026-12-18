@@ -1,5 +1,12 @@
 # Changelog
 
+## mermaidrcovariates 1.1.0
+
+- Properly attach `radius` argument in
+  [`get_zonal_statistics()`](https://data-mermaid.github.io/mermaidr-covariates/reference/get_zonal_statistics.md)
+- Pass COG asset name through function instead of checking for each item
+- Test for changes in data format/values
+
 ## mermaidrcovariates 1.0.3
 
 - Add exported function
