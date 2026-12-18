@@ -112,9 +112,10 @@ test_that("check_inputs_covariate_data returns asset_type and bands_cols when al
   expect_equal(
     check_inputs_covariate_data(get_collection_items("mrmd_gpw_sediment_exposure"),
       covariate = "mrmd_gpw_sediment_exposure", dataset = "cog", col = 1
-    ) %>% purrr::discard_at("url"),
+    ),
     list(
       type = "cog",
+      url = "https://mermaid.prescient.earth/fileproxy/stac/mrmd_gpw_sediment_exposure/gpw_sediment_exposure_2020/cog",
       bands_cols = structure(list(band = 1:9, name = c(
         "total_sed_expos",
         "w1_watershed_id", "w2_watershed_id", "w3_watershed_id",
@@ -132,9 +133,10 @@ test_that("check_inputs_covariate_data returns asset_type and bands_cols when al
   expect_equal(
     check_inputs_covariate_data(get_collection_items("mrmd_gpw_sediment_exposure"),
       covariate = "mrmd_gpw_sediment_exposure", dataset = "cog", col = "1"
-    ) %>% purrr::discard_at("url"),
+    ),
     list(
       type = "cog",
+      url = "https://mermaid.prescient.earth/fileproxy/stac/mrmd_gpw_sediment_exposure/gpw_sediment_exposure_2020/cog",
       bands_cols = structure(list(band = 1:9, name = c(
         "total_sed_expos",
         "w1_watershed_id", "w2_watershed_id", "w3_watershed_id",
@@ -151,9 +153,10 @@ test_that("check_inputs_covariate_data returns asset_type and bands_cols when al
   expect_equal(
     check_inputs_covariate_data(get_collection_items("mrmd_gpw_sediment_exposure"),
       covariate = "mrmd_gpw_sediment_exposure", dataset = "cog", col = "total_sed_expos"
-    ) %>% purrr::discard_at("url"),
+    ),
     list(
       type = "cog",
+      url = "https://mermaid.prescient.earth/fileproxy/stac/mrmd_gpw_sediment_exposure/gpw_sediment_exposure_2020/cog",
       bands_cols = structure(list(band = 1:9, name = c(
         "total_sed_expos",
         "w1_watershed_id", "w2_watershed_id", "w3_watershed_id",
@@ -172,9 +175,10 @@ test_that("check_inputs_covariate_data returns asset_type and bands_cols when al
       get_collection_items("mrmd_meow_boundaries"),
       "mrmd_meow_boundaries",
       col = "ECO_CODE"
-    ) %>% purrr::discard_at("url"),
+    ),
     list(
       type = "parquet",
+      url = "https://mermaid.prescient.earth/fileproxy/stac/mrmd_meow_boundaries/meow_boundaries/data",
       bands_cols = structure(list(name = c(
         "ECO_CODE", "ECOREGION",
         "PROV_CODE", "PROVINCE", "RLM_CODE", "REALM", "ALT_CODE",
