@@ -205,6 +205,11 @@ get_items_for_zonal_stats_periodic <- function(se, covariate_id, cog_asset, cova
   # The cog asset is already known, from check_inputs_zonal_stats()
   cog_assets <- items[["features"]] %>%
     purrr::map_dfr(\(x) {
+      # If the pre-determined COG asset is not in this item, look it up again
+      if (!cog_asset %in% names(x[["assets"]])) {
+        cog_asset <- get_cog_assets(x)
+      }
+
       dplyr::tibble(
         date = as.Date(dplyr::coalesce(x[["properties"]][["datetime"]], x[["properties"]][["end_datetime"]])),
         url = x[["assets"]][[cog_asset]][["href"]]
@@ -281,6 +286,10 @@ get_items_for_zonal_stats_daily <- function(se, covariate_id, dataset, cog_asset
             assets[[dataset]][["href"]]
           }
         } else {
+          # If the pre-determined COG asset is not in this item, look it up again
+          if (!cog_asset %in% names(x[["assets"]])) {
+            cog_asset <- get_cog_assets(x)
+          }
           assets[[cog_asset]][["href"]]
         }
       })

@@ -191,3 +191,9 @@ test_that("check_inputs_covariate_data returns asset_type and bands_cols when al
     )
   )
 })
+
+test_that("cog asset is flagged correctly based on suffix", {
+  expect_true(is_cog_asset(list(href = "url/test.tif")))
+  expect_true(is_cog_asset(list(href = "url/test.tiff")))
+  expect_true(is_cog_asset(list(href = "url/cog")))
+})
