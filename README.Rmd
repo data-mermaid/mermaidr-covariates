@@ -14,8 +14,6 @@ knitr::opts_chunk$set(
   out.width = "100%",
   message = FALSE
 )
-
-options(width = 80)
 ```
 
 # mermaidrcovariates
@@ -120,7 +118,7 @@ You can see that the results for each sample event contains 30 rows -- one value
 To expand the zonal statistics, we use `unnest()`, and are able to see that we have the mean value for each date:
 
 ```{r output-width, echo = FALSE}
-options(dplyr.width = Inf)
+# options(dplyr.width = Inf)
 ```
 
 ```{r daily-zonal-stats-unnest}
@@ -142,10 +140,18 @@ We retain the original `zonal_statistics` column, which contains the daily value
 
 We expand it and see a summary of the start and end date of the data used for each sample event, as well as the spatial and temporal statistics used to summarise, and the actual value: 
 
-```{r summary-zonal-stats-expanded}
+```{r table-width, echo=FALSE}
+options(dplyr.width = 85)
+```
+
+```{r summary-zonal-stats-expanded-show}
 max_sst %>%
   select(site, sample_date, summary_zonal_statistics) %>%
   unnest(summary_zonal_statistics)
+```
+
+```{r reset-width, echo=FALSE}
+options(dplyr.width = NULL)
 ```
 
 ### Vector data
